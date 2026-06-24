@@ -33,24 +33,30 @@ Build a minimalist light-mode landing page for **Actudent**, a system that bridg
 
 ## Implemented (2025-12)
 - `App.js` → `LanguageProvider` + single `Landing` route
-- `Header.jsx` — sticky glassy nav with ID/EN toggle, CTA
+- `Header.jsx` — sticky glassy nav with ID/EN toggle, CTA, nav-pricing & nav-faq, header-cta points to #demo
 - `Hero.jsx` — H1 split, stat strip, dual CTAs
-- `DataFlowDiagram.jsx` — student-centric SVG diagram, 6 entity nodes, animated blue signals + amber broken-link signal flowing to parent device
-- `SmdbScrollJourney.jsx` — sticky scroll section, 4 steps with scroll-driven opacity + 4 different SVG illustrations + progress bars
-- `FeaturesGrid.jsx` — bento grid (8/4, 5/7) with embedded micro-visuals (signal feed, alert card, student map, two-way chat)
+- `DataFlowDiagram.jsx` — student-centric SVG diagram with animated signals
+- `SmdbScrollJourney.jsx` — sticky scroll section, 4 steps with scroll-driven opacity + illustrations
+- `LogosStrip.jsx` — animated marquee of trusted schools
+- `AppShowcase.jsx` — tabbed parent app mockup ↔ teacher console mockup
+- `FeaturesGrid.jsx` — bento grid with embedded micro-visuals
 - `Benefits.jsx` — Transparency & Proactivity cards
-- `CTA.jsx` — high-contrast minimal CTA
+- `Testimonials.jsx` — 3 testimonial cards
+- `Pricing.jsx` — 3 tiers (Starter / Growth featured / Enterprise) with per-student pricing
+- `FAQ.jsx` — accordion with 6 Q&A
+- `DemoRequest.jsx` — form posting to `/api/demo-requests`, success/error states, persists in MongoDB
+- `CTA.jsx` — secondary CTA section above footer
 - `Footer.jsx` — link columns + massive ACTUDENT wordmark
-- index.css — Outfit/DM Sans/JetBrains Mono fonts, grid background utility, radial fade mask, dashed flow animation
+- index.html — Outfit/DM Sans/JetBrains Mono fonts, full SEO meta + Open Graph + Twitter cards
+- Backend (`server.py`) — added DemoRequestCreate/DemoRequest models, POST + GET `/api/demo-requests` persisting to `db.demo_requests`
 
 ## Test Status
-- iteration_1.json: 100% frontend pass — no console errors, all sections render, ID/EN toggle works, anchor navigation works.
+- iteration_1.json: 100% frontend pass (initial MVP)
+- iteration_2.json: 100% pass — backend 9/9 pytest (POST validation, GET list, persistence), frontend full coverage of new sections, tabs, accordion, form submission, language toggle, SEO
 
 ## Backlog / Next Actions
-- P1: Add request-demo form with backend persistence (collect leads)
-- P1: Add testimonial/social-proof strip (logos of partner schools)
-- P2: Add FAQ section
-- P2: Add screenshots/mockups of the actual parent app
-- P2: SEO meta tags + Open Graph image
-- P2: Pricing / tiers section if Actudent is sold
+- P2: Resend/SendGrid email notification when demo request arrives
+- P2: Light analytics (Plausible/GA) on CTA clicks for conversion measurement
+- P2: Pricing → Stripe checkout integration (if direct self-serve sign-up is added)
+- P2: Multi-page (separate /pricing, /methodology routes) when content grows
 - P3: Light/dark theme variant (currently light only per user request)
