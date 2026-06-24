@@ -18,7 +18,8 @@ body {
 }
 
 .font-body {
-    font-family: "Plus Jakarta Sans", sans-serif;
+    /* font-family: "Plus Jakarta Sans", sans-serif; */
+    font-family:  'Rubik', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 .font-mono {
@@ -31,6 +32,23 @@ code {
 
 @layer base {
     :root {
+        /* === BRAND PALETTE — single source of truth ===
+           Change --brand-500 hex to rebrand the entire site.
+           Other shades are tuned around the base; tweak only if needed.
+           Values are R G B channels (space-separated) so they work with
+           Tailwind's /opacity modifier, e.g. bg-brand-500/80.
+        */
+        --brand-50: 231 239 250;
+        --brand-100: 205 222 245;
+        --brand-200: 155 190 232;
+        --brand-300: 105 158 219;
+        --brand-400: 53 123 205;
+        --brand-500: 0 88 190;      /* #0058be — primary */
+        --brand-600: 0 71 158;      /* #00479e — primary hover */
+        --brand-700: 0 56 126;
+        --brand-800: 0 44 99;
+        --brand-900: 0 32 74;
+
         --background: 0 0% 100%;
         --foreground: 222 47% 11%;
         --card: 0 0% 100%;
@@ -106,7 +124,7 @@ code {
 }
 
 ::selection {
-    background: #0ea5e9;
+    background: rgb(var(--brand-500));
     color: #ffffff;
 }
 

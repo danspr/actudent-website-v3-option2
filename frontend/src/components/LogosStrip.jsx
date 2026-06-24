@@ -34,7 +34,7 @@ const LogosStrip = () => {
                 className="flex items-center gap-3 text-slate-700"
               >
                 <span className="w-7 h-7 rounded-md border border-slate-200 grid place-items-center bg-slate-50">
-                  <span className="w-2 h-2 rounded-full bg-sky-500/70" />
+                  <span className="w-2 h-2 rounded-full bg-brand-500/70" />
                 </span>
                 <span className="font-heading text-base sm:text-lg font-medium tracking-tight">
                   {name}

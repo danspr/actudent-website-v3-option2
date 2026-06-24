@@ -13,7 +13,7 @@ const Pricing = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600">
             {t.pricing.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -35,7 +35,7 @@ const Pricing = () => {
               transition={{ duration: 0.45, delay: i * 0.08 }}
               className={`relative rounded-3xl border p-8 flex flex-col ${
                 tier.featured
-                  ? "bg-sky-600 text-white border-sky-600 shadow-[0_25px_60px_-30px_rgba(2,132,199,0.55)]"
+                  ? "bg-brand-600 text-white border-brand-600 shadow-[0_25px_60px_-30px_rgba(0,71,158,0.55)]"
                   : "bg-white border-slate-200"
               }`}
             >
@@ -88,7 +88,7 @@ const Pricing = () => {
                   >
                     <Check
                       className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                        tier.featured ? "text-white" : "text-sky-600"
+                        tier.featured ? "text-white" : "text-brand-600"
                       }`}
                     />
                     <span
@@ -107,8 +107,8 @@ const Pricing = () => {
                 data-testid={`pricing-cta-${i}`}
                 className={`mt-8 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition ${
                   tier.featured
-                    ? "bg-white text-sky-700 hover:bg-sky-50"
-                    : "bg-sky-500 text-white hover:bg-sky-600"
+                    ? "bg-white text-brand-700 hover:bg-brand-50"
+                    : "bg-brand-500 text-white hover:bg-brand-600"
                 }`}
               >
                 {tier.cta}

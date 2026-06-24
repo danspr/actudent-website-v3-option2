@@ -27,7 +27,7 @@ const Header = () => {
           data-testid="logo-link"
           className="flex items-center gap-2 group"
         >
-          <span className="w-7 h-7 rounded-lg bg-sky-500 grid place-items-center">
+          <span className="w-7 h-7 rounded-lg bg-brand-500 grid place-items-center">
             <span className="w-2 h-2 rounded-full bg-white group-hover:scale-125 transition" />
           </span>
           <span className="font-heading text-lg font-semibold tracking-tight text-slate-900">
@@ -93,7 +93,7 @@ const Header = () => {
               onClick={() => setLang("id")}
               className={`px-3 py-1 rounded-full transition ${
                 lang === "id"
-                  ? "bg-sky-500 text-white"
+                  ? "bg-brand-500 text-white"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
@@ -104,7 +104,7 @@ const Header = () => {
               onClick={() => setLang("en")}
               className={`px-3 py-1 rounded-full transition ${
                 lang === "en"
-                  ? "bg-sky-500 text-white"
+                  ? "bg-brand-500 text-white"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
@@ -124,7 +124,7 @@ const Header = () => {
           <a
             href="#demo"
             data-testid="header-cta-button"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-medium transition"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium transition"
           >
             {t.nav.cta}
             <span className="w-1.5 h-1.5 rounded-full bg-white/80" />

@@ -4,7 +4,7 @@ import { useLang } from "../i18n/LanguageContext";
 import { Database, Network, Activity, AlertOctagon } from "lucide-react";
 
 const stepIcons = [Database, Network, Activity, AlertOctagon];
-const stepAccents = ["#0284c7", "#0ea5e9", "#10b981", "#f59e0b"];
+const stepAccents = ["#00479e", "#0058be", "#10b981", "#f59e0b"];
 
 const SmdbScrollJourney = () => {
   const { t } = useLang();
@@ -28,7 +28,7 @@ const SmdbScrollJourney = () => {
         <div className="max-w-7xl mx-auto w-full px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
           {/* LEFT */}
           <div className="lg:col-span-6 xl:col-span-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600">
               {t.smdb.label}
             </div>
             <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -153,7 +153,7 @@ const ProgressBar = ({ i, total, scrollYProgress }) => {
     <div className="flex-1 h-[3px] bg-slate-200 rounded-full overflow-hidden">
       <motion.div
         style={{ width }}
-        className="h-full bg-sky-500 rounded-full"
+        className="h-full bg-brand-500 rounded-full"
       />
     </div>
   );
@@ -165,9 +165,9 @@ const StepIllustration = ({ index }) => {
       <svg viewBox="0 0 500 380" className="w-[85%] h-[85%]">
         <defs>
           <linearGradient id="il0" x1="0" x2="1">
-            <stop offset="0" stopColor="#0ea5e9" stopOpacity="0.1" />
-            <stop offset="0.5" stopColor="#0ea5e9" stopOpacity="0.7" />
-            <stop offset="1" stopColor="#0ea5e9" stopOpacity="0.1" />
+            <stop offset="0" stopColor="#0058be" stopOpacity="0.1" />
+            <stop offset="0.5" stopColor="#0058be" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#0058be" stopOpacity="0.1" />
           </linearGradient>
         </defs>
         {[80, 150, 220, 290].map((y, i) => (
@@ -217,7 +217,7 @@ const StepIllustration = ({ index }) => {
             </g>
           );
         })}
-        <circle cx="250" cy="190" r="26" fill="#0284c7" />
+        <circle cx="250" cy="190" r="26" fill="#00479e" />
         <text
           x="250"
           y="350"
@@ -243,7 +243,7 @@ const StepIllustration = ({ index }) => {
               width={120 + i * 20}
               height="18"
               rx="4"
-              fill="#e0f2fe"
+              fill="#cddef5"
             />
             <rect
               x={200 + i * 20}
@@ -253,7 +253,7 @@ const StepIllustration = ({ index }) => {
               rx="4"
               fill="#f1f5f9"
             />
-            <circle cx="40" cy={y + 9} r="4" fill="#0ea5e9">
+            <circle cx="40" cy={y + 9} r="4" fill="#0058be">
               <animate
                 attributeName="opacity"
                 values="0.3;1;0.3"

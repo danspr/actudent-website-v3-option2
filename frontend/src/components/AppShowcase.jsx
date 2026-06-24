@@ -5,7 +5,7 @@ import { Smartphone, MonitorPlay, Wifi, Battery, Signal } from "lucide-react";
 
 const toneMap = {
   emerald: "bg-emerald-50 text-emerald-700 border-emerald-100",
-  blue: "bg-sky-50 text-sky-700 border-sky-100",
+  blue: "bg-brand-50 text-brand-700 border-brand-100",
   amber: "bg-amber-50 text-amber-700 border-amber-100",
 };
 
@@ -21,7 +21,7 @@ const AppShowcase = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600">
             {t.showcase.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -44,7 +44,7 @@ const AppShowcase = () => {
               onClick={() => setTab(tb.id)}
               className={`relative px-4 py-2 rounded-full text-sm font-medium transition ${
                 tab === tb.id
-                  ? "bg-sky-500 text-white"
+                  ? "bg-brand-500 text-white"
                   : "text-slate-600 hover:text-slate-900"
               }`}
             >
@@ -162,7 +162,7 @@ const ParentMockup = ({ t }) => (
                   ? "bg-emerald-500"
                   : it.tone === "amber"
                   ? "bg-amber-500"
-                  : "bg-sky-500"
+                  : "bg-brand-500"
               }`}
             />
             <div className="flex-1">

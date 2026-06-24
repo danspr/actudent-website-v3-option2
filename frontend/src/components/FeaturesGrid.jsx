@@ -26,7 +26,7 @@ const FeaturesGrid = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="max-w-xl">
-            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
+            <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600">
               {t.features.label}
             </div>
             <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -102,7 +102,7 @@ const FeatureCard = ({
   const toneClass =
     tone === "amber"
       ? "text-amber-600 bg-amber-50 border-amber-100"
-      : "text-sky-600 bg-sky-50 border-sky-100";
+      : "text-brand-600 bg-brand-50 border-brand-100";
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -164,7 +164,7 @@ const RealtimeBridgeVisual = ({ lang }) => {
   ];
   const toneMap = {
     emerald: "bg-emerald-50 text-emerald-700 border-emerald-100",
-    blue: "bg-sky-50 text-sky-700 border-sky-100",
+    blue: "bg-brand-50 text-brand-700 border-brand-100",
     slate: "bg-slate-50 text-slate-700 border-slate-100",
   };
   return (
@@ -265,7 +265,7 @@ const StudentMapVisual = () => (
         </text>
       </g>
     ))}
-    <circle cx="200" cy="110" r="22" fill="#0284c7" />
+    <circle cx="200" cy="110" r="22" fill="#00479e" />
     <text
       x="200"
       y="113"
@@ -295,8 +295,8 @@ const TwoWayVisual = ({ lang }) => (
         <ChevronRight className="w-3 h-3" /> {lang === "id" ? "Terkirim" : "Sent"}
       </div>
     </div>
-    <div className="rounded-2xl border border-sky-200 bg-sky-50/50 p-4">
-      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-sky-700">
+    <div className="rounded-2xl border border-brand-200 bg-brand-50/50 p-4">
+      <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-700">
         {lang === "id" ? "Orang Tua" : "Parent"}
       </div>
       <div className="mt-2 text-sm text-slate-800 font-medium">
@@ -304,7 +304,7 @@ const TwoWayVisual = ({ lang }) => (
           ? "Terima kasih, Bu! Akan saya cek malam ini."
           : "Thanks! I'll review tonight."}
       </div>
-      <div className="mt-3 flex items-center gap-1.5 text-xs text-sky-700">
+      <div className="mt-3 flex items-center gap-1.5 text-xs text-brand-700">
         <ChevronRight className="w-3 h-3" /> {lang === "id" ? "Dibaca" : "Read"}
       </div>
     </div>

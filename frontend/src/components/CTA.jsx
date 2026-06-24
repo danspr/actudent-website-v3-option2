@@ -14,7 +14,7 @@ const CTA = () => {
       <div className="absolute inset-0 bg-grid-slate mask-radial-fade pointer-events-none" />
       <div className="relative max-w-5xl mx-auto px-6 lg:px-8 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slate-200 bg-white/80">
-          <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+          <span className="w-1.5 h-1.5 rounded-full bg-brand-500" />
           <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-slate-600">
             {t.cta.label}
           </span>
@@ -38,7 +38,7 @@ const CTA = () => {
           <a
             href="#demo"
             data-testid="cta-primary-button"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-medium transition shadow-[0_8px_24px_-12px_rgba(14,165,233,0.6)]"
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium transition shadow-[0_8px_24px_-12px_rgba(0,88,190,0.6)]"
           >
             {t.cta.primary}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
@@ -48,7 +48,7 @@ const CTA = () => {
             data-testid="cta-secondary-button"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-sm font-medium transition"
           >
-            <FileText className="w-4 h-4 text-sky-600" />
+            <FileText className="w-4 h-4 text-brand-600" />
             {t.cta.secondary}
           </a>
         </div>

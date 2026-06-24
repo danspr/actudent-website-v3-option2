@@ -35,7 +35,7 @@ const CENTER_Y = 285;
 const LEFT_X = 110;
 const RIGHT_X = 860;
 
-const Signal = ({ pathId, delay = 0, color = "#0ea5e9", duration = 2.4 }) => (
+const Signal = ({ pathId, delay = 0, color = "#0058be", duration = 2.4 }) => (
   <circle r="4" fill={color} filter="url(#glow)">
     <animateMotion
       dur={`${duration}s`}
@@ -73,7 +73,7 @@ const DataFlowDiagram = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600">
             {t.flow.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -122,7 +122,7 @@ const DataFlowDiagram = () => {
                 </filter>
                 <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
                   <stop offset="0%" stopColor="#cbd5e1" stopOpacity="0.2" />
-                  <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.5" />
+                  <stop offset="50%" stopColor="#0058be" stopOpacity="0.5" />
                   <stop offset="100%" stopColor="#cbd5e1" stopOpacity="0.2" />
                 </linearGradient>
               </defs>
@@ -173,7 +173,7 @@ const DataFlowDiagram = () => {
                     key={s.id}
                     pathId={`p-${s.id}`}
                     delay={i * 0.35}
-                    color="#0ea5e9"
+                    color="#0058be"
                     duration={2.6}
                   />
                 )
@@ -190,21 +190,21 @@ const DataFlowDiagram = () => {
                   cy={CENTER_Y}
                   r="56"
                   fill="white"
-                  stroke="#e0f2fe"
+                  stroke="#cddef5"
                   strokeWidth="2"
                 />
                 <circle
                   cx={CENTER_X}
                   cy={CENTER_Y}
                   r="40"
-                  fill="#0284c7"
+                  fill="#00479e"
                   opacity="0.06"
                 />
                 <circle
                   cx={CENTER_X}
                   cy={CENTER_Y}
                   r="26"
-                  fill="#0284c7"
+                  fill="#00479e"
                 />
               </g>
               {/* Pulse ring */}
@@ -213,7 +213,7 @@ const DataFlowDiagram = () => {
                 cy={CENTER_Y}
                 r="56"
                 fill="none"
-                stroke="#0ea5e9"
+                stroke="#0058be"
                 strokeOpacity="0.5"
               >
                 <animate
@@ -272,7 +272,7 @@ const DataFlowDiagram = () => {
                   width="48"
                   height="20"
                   rx="5"
-                  fill="#e0f2fe"
+                  fill="#cddef5"
                 />
                 <rect
                   x={RIGHT_X - 24}
@@ -320,7 +320,7 @@ const DataFlowDiagram = () => {
                         className={`w-7 h-7 rounded-full grid place-items-center ${
                           s.alert
                             ? "bg-amber-50 text-amber-600"
-                            : "bg-sky-50 text-sky-600"
+                            : "bg-brand-50 text-brand-600"
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -369,7 +369,7 @@ const DataFlowDiagram = () => {
           {/* Legend */}
           <div className="relative flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 border-t border-slate-200/70 bg-white/60 backdrop-blur text-xs text-slate-600">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-sky-500" />
+              <span className="w-2 h-2 rounded-full bg-brand-500" />
               {t.flow.legend_signal}
             </div>
             <div className="flex items-center gap-2">

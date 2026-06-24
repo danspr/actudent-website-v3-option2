@@ -40,7 +40,7 @@ const Hero = () => {
         >
           {t.hero.title_a}
           <br />
-          <span className="text-sky-500">{t.hero.title_b}</span>
+          <span className="text-brand-500">{t.hero.title_b}</span>
         </motion.h1>
 
         <motion.p
@@ -61,7 +61,7 @@ const Hero = () => {
           <a
             href="#smdb"
             data-testid="hero-primary-cta"
-            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-medium transition shadow-[0_8px_24px_-12px_rgba(14,165,233,0.6)]"
+            className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium transition shadow-[0_8px_24px_-12px_rgba(0,88,190,0.6)]"
           >
             {t.hero.primary}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition" />
@@ -71,7 +71,7 @@ const Hero = () => {
             data-testid="hero-secondary-cta"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-slate-200 hover:border-slate-300 bg-white text-slate-700 text-sm font-medium transition"
           >
-            <Activity className="w-4 h-4 text-sky-600" />
+            <Activity className="w-4 h-4 text-brand-600" />
             {t.hero.secondary}
           </a>
         </motion.div>
@@ -91,7 +91,7 @@ const Hero = () => {
                 i !== 0 ? "sm:border-l border-slate-200" : ""
               }`}
             >
-              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-sky-600">
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand-600">
                 {s.k}
               </div>
               <div className="mt-2 text-sm text-slate-700 font-medium">

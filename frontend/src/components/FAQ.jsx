@@ -15,7 +15,7 @@ const FAQ = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-4">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600">
             {t.faq.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">

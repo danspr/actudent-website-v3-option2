@@ -13,7 +13,7 @@ const Footer = () => {
         <div className="grid md:grid-cols-12 gap-10">
           <div className="md:col-span-5">
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-sky-500 grid place-items-center">
+              <span className="w-7 h-7 rounded-lg bg-brand-500 grid place-items-center">
                 <span className="w-2 h-2 rounded-full bg-white" />
               </span>
               <span className="font-heading text-lg font-semibold tracking-tight text-slate-900">
