@@ -13,7 +13,7 @@ const Benefits = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-blue-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
             {t.benefits.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -55,7 +55,7 @@ const BenefitCard = ({ Icon, title, body, tone = "blue", ...rest }) => {
     >
       <div
         className={`absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl opacity-50 ${
-          isAmber ? "bg-amber-100" : "bg-blue-100"
+          isAmber ? "bg-amber-100" : "bg-sky-100"
         }`}
       />
       <div className="relative">
@@ -63,7 +63,7 @@ const BenefitCard = ({ Icon, title, body, tone = "blue", ...rest }) => {
           className={`w-12 h-12 rounded-2xl grid place-items-center ${
             isAmber
               ? "bg-amber-100 text-amber-600"
-              : "bg-blue-100 text-blue-600"
+              : "bg-sky-100 text-sky-600"
           }`}
         >
           <Icon className="w-5 h-5" />

@@ -13,7 +13,7 @@ const Testimonials = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-blue-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
             {t.testimonials.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -32,7 +32,7 @@ const Testimonials = () => {
               transition={{ duration: 0.45, delay: i * 0.08 }}
               className="relative rounded-3xl bg-slate-50 border border-slate-200 p-7 sm:p-8 hover:-translate-y-0.5 transition-all hover:shadow-[0_10px_40px_-20px_rgba(15,23,42,0.15)]"
             >
-              <Quote className="w-5 h-5 text-blue-600/80" />
+              <Quote className="w-5 h-5 text-sky-600/80" />
               <blockquote className="mt-5 text-slate-800 text-base sm:text-lg leading-relaxed font-heading font-medium tracking-tight">
                 “{it.quote}”
               </blockquote>

@@ -49,7 +49,7 @@ const DemoRequest = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-5">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-blue-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
             {t.demo.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -69,9 +69,9 @@ const DemoRequest = () => {
                 key={i}
                 className="flex items-start gap-3 p-3 rounded-2xl bg-white border border-slate-200"
               >
-                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-blue-500" />
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-sky-500" />
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-blue-600">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-sky-600">
                     {s.k}
                   </div>
                   <div className="text-sm text-slate-700 mt-0.5">{s.v}</div>
@@ -188,7 +188,7 @@ const DemoRequest = () => {
                       type="submit"
                       data-testid="demo-submit-button"
                       disabled={status.state === "loading"}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-medium transition"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-600 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-medium transition shadow-[0_8px_24px_-12px_rgba(14,165,233,0.6)]"
                     >
                       {status.state === "loading" ? (
                         <>

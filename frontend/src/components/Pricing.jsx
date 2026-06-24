@@ -13,7 +13,7 @@ const Pricing = () => {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="max-w-2xl">
-          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-blue-600">
+          <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-600">
             {t.pricing.label}
           </div>
           <h2 className="mt-4 font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tighter font-medium text-slate-900">
@@ -35,12 +35,12 @@ const Pricing = () => {
               transition={{ duration: 0.45, delay: i * 0.08 }}
               className={`relative rounded-3xl border p-8 flex flex-col ${
                 tier.featured
-                  ? "bg-slate-900 text-white border-slate-900 shadow-[0_25px_60px_-30px_rgba(15,23,42,0.45)]"
+                  ? "bg-sky-600 text-white border-sky-600 shadow-[0_25px_60px_-30px_rgba(2,132,199,0.55)]"
                   : "bg-white border-slate-200"
               }`}
             >
               {tier.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-600 text-white text-[10px] font-mono uppercase tracking-[0.18em]">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-mono uppercase tracking-[0.18em]">
                   <Star className="w-3 h-3 fill-current" />
                   {tier.badge}
                 </div>
@@ -48,14 +48,14 @@ const Pricing = () => {
 
               <div
                 className={`font-mono text-[10px] uppercase tracking-[0.22em] ${
-                  tier.featured ? "text-blue-300" : "text-slate-500"
+                  tier.featured ? "text-white/90" : "text-slate-500"
                 }`}
               >
                 {tier.name}
               </div>
               <p
                 className={`mt-3 text-sm leading-relaxed ${
-                  tier.featured ? "text-slate-300" : "text-slate-500"
+                  tier.featured ? "text-white/95" : "text-slate-500"
                 }`}
               >
                 {tier.desc}
@@ -72,7 +72,7 @@ const Pricing = () => {
                 {tier.price !== "Custom" && tier.price !== "Khusus" && (
                   <span
                     className={`text-sm ${
-                      tier.featured ? "text-slate-400" : "text-slate-500"
+                      tier.featured ? "text-white/80" : "text-slate-500"
                     }`}
                   >
                     {t.pricing.monthly}
@@ -88,12 +88,12 @@ const Pricing = () => {
                   >
                     <Check
                       className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                        tier.featured ? "text-blue-300" : "text-blue-600"
+                        tier.featured ? "text-white" : "text-sky-600"
                       }`}
                     />
                     <span
                       className={
-                        tier.featured ? "text-slate-200" : "text-slate-700"
+                        tier.featured ? "text-white/95" : "text-slate-700"
                       }
                     >
                       {f}
@@ -107,8 +107,8 @@ const Pricing = () => {
                 data-testid={`pricing-cta-${i}`}
                 className={`mt-8 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition ${
                   tier.featured
-                    ? "bg-white text-slate-900 hover:bg-slate-100"
-                    : "bg-slate-900 text-white hover:bg-slate-800"
+                    ? "bg-white text-sky-700 hover:bg-sky-50"
+                    : "bg-sky-500 text-white hover:bg-sky-600"
                 }`}
               >
                 {tier.cta}

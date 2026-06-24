@@ -27,8 +27,8 @@ const Header = () => {
           data-testid="logo-link"
           className="flex items-center gap-2 group"
         >
-          <span className="w-7 h-7 rounded-lg bg-slate-900 grid place-items-center">
-            <span className="w-2 h-2 rounded-full bg-blue-400 group-hover:scale-125 transition" />
+          <span className="w-7 h-7 rounded-lg bg-sky-500 grid place-items-center">
+            <span className="w-2 h-2 rounded-full bg-white group-hover:scale-125 transition" />
           </span>
           <span className="font-heading text-lg font-semibold tracking-tight text-slate-900">
             Actudent
@@ -93,7 +93,7 @@ const Header = () => {
               onClick={() => setLang("id")}
               className={`px-3 py-1 rounded-full transition ${
                 lang === "id"
-                  ? "bg-slate-900 text-white"
+                  ? "bg-sky-500 text-white"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
@@ -104,7 +104,7 @@ const Header = () => {
               onClick={() => setLang("en")}
               className={`px-3 py-1 rounded-full transition ${
                 lang === "en"
-                  ? "bg-slate-900 text-white"
+                  ? "bg-sky-500 text-white"
                   : "text-slate-500 hover:text-slate-900"
               }`}
             >
@@ -124,10 +124,10 @@ const Header = () => {
           <a
             href="#demo"
             data-testid="header-cta-button"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-500 hover:bg-sky-600 text-white text-sm font-medium transition"
           >
             {t.nav.cta}
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white/80" />
           </a>
         </div>
       </div>
