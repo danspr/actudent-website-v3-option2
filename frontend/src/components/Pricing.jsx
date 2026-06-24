@@ -1,10 +1,16 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "../i18n/LanguageContext";
-import { Check, Star } from "lucide-react";
+import { Check, Star, Server, Cloud } from "lucide-react";
+
+const modeIcons = { self: Server, cloud: Cloud };
 
 const Pricing = () => {
   const { t } = useLang();
+  const [mode, setMode] = useState("self");
+  const activeMode = t.pricing.modes.find((m) => m.id === mode);
+  const tiers = t.pricing[mode].tiers;
+
   return (
     <section
       id="pricing"
@@ -24,101 +30,148 @@ const Pricing = () => {
           </p>
         </div>
 
-        <div className="mt-14 grid md:grid-cols-3 gap-5 lg:gap-6">
-          {t.pricing.tiers.map((tier, i) => (
-            <motion.div
-              key={i}
-              data-testid={`pricing-tier-${i}`}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className={`relative rounded-3xl border p-8 flex flex-col ${
-                tier.featured
-                  ? "bg-brand-600 text-white border-brand-600 shadow-[0_25px_60px_-30px_rgba(0,71,158,0.55)]"
-                  : "bg-white border-slate-200"
-              }`}
-            >
-              {tier.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-mono uppercase tracking-[0.18em]">
-                  <Star className="w-3 h-3 fill-current" />
-                  {tier.badge}
-                </div>
-              )}
-
-              <div
-                className={`font-mono text-[10px] uppercase tracking-[0.22em] ${
-                  tier.featured ? "text-white/90" : "text-slate-500"
-                }`}
-              >
-                {tier.name}
-              </div>
-              <p
-                className={`mt-3 text-sm leading-relaxed ${
-                  tier.featured ? "text-white/95" : "text-slate-500"
-                }`}
-              >
-                {tier.desc}
-              </p>
-
-              <div className="mt-6 flex items-baseline gap-1">
-                <span
-                  className={`font-heading text-4xl sm:text-5xl tracking-tighter font-medium ${
-                    tier.featured ? "text-white" : "text-slate-900"
+        {/* Mode toggle */}
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div
+            data-testid="pricing-mode-toggle"
+            className="inline-flex items-center gap-1 p-1 rounded-full border border-slate-200 bg-white"
+          >
+            {t.pricing.modes.map((m) => {
+              const Icon = modeIcons[m.id];
+              const active = mode === m.id;
+              return (
+                <button
+                  key={m.id}
+                  data-testid={`pricing-mode-${m.id}`}
+                  onClick={() => setMode(m.id)}
+                  className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition ${
+                    active
+                      ? "bg-brand-500 text-white shadow-[0_8px_24px_-12px_rgba(0,88,190,0.6)]"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  {tier.price}
-                </span>
-                {tier.price !== "Custom" && tier.price !== "Khusus" && (
-                  <span
-                    className={`text-sm ${
-                      tier.featured ? "text-white/80" : "text-slate-500"
-                    }`}
-                  >
-                    {t.pricing.monthly}
-                  </span>
-                )}
-              </div>
-
-              <ul className="mt-7 space-y-3 flex-1">
-                {tier.features.map((f, j) => (
-                  <li
-                    key={j}
-                    className="flex items-start gap-2.5 text-sm"
-                  >
-                    <Check
-                      className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
-                        tier.featured ? "text-white" : "text-brand-600"
-                      }`}
-                    />
-                    <span
-                      className={
-                        tier.featured ? "text-white/95" : "text-slate-700"
-                      }
-                    >
-                      {f}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="#demo"
-                data-testid={`pricing-cta-${i}`}
-                className={`mt-8 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition ${
-                  tier.featured
-                    ? "bg-white text-brand-700 hover:bg-brand-50"
-                    : "bg-brand-500 text-white hover:bg-brand-600"
-                }`}
-              >
-                {tier.cta}
-              </a>
-            </motion.div>
-          ))}
+                  <Icon className="w-3.5 h-3.5" />
+                  {m.label}
+                </button>
+              );
+            })}
+          </div>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={mode}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="text-sm text-slate-500 max-w-md"
+              data-testid="pricing-mode-desc"
+            >
+              {activeMode.desc}
+            </motion.p>
+          </AnimatePresence>
         </div>
+
+        {/* Tiers */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={mode}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.3 }}
+            className="mt-10 grid md:grid-cols-2 gap-5 lg:gap-6"
+          >
+            {tiers.map((tier, i) => (
+              <PricingCard key={`${mode}-${i}`} tier={tier} index={i} mode={mode} />
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
 };
+
+const PricingCard = ({ tier, index, mode }) => (
+  <motion.div
+    data-testid={`pricing-tier-${mode}-${index}`}
+    initial={{ opacity: 0, y: 18 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-80px" }}
+    transition={{ duration: 0.45, delay: index * 0.08 }}
+    className={`relative rounded-3xl border p-8 flex flex-col ${
+      tier.featured
+        ? "bg-brand-600 text-white border-brand-600 shadow-[0_25px_60px_-30px_rgba(0,71,158,0.55)]"
+        : "bg-white border-slate-200"
+    }`}
+  >
+    {tier.badge && (
+      <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-mono uppercase tracking-[0.18em]">
+        <Star className="w-3 h-3 fill-current" />
+        {tier.badge}
+      </div>
+    )}
+
+    <div
+      className={`font-mono text-[10px] uppercase tracking-[0.22em] ${
+        tier.featured ? "text-white/90" : "text-slate-500"
+      }`}
+    >
+      {tier.name}
+    </div>
+    <p
+      className={`mt-3 text-sm leading-relaxed ${
+        tier.featured ? "text-white/95" : "text-slate-500"
+      }`}
+    >
+      {tier.desc}
+    </p>
+
+    <div className="mt-6 flex items-baseline gap-2 flex-wrap">
+      <span
+        className={`font-heading text-4xl sm:text-5xl tracking-tighter font-medium ${
+          tier.featured ? "text-white" : "text-slate-900"
+        }`}
+      >
+        {tier.price}
+      </span>
+      {tier.priceNote && (
+        <span
+          className={`text-xs ${
+            tier.featured ? "text-white/75" : "text-slate-500"
+          }`}
+        >
+          {tier.priceNote}
+        </span>
+      )}
+    </div>
+
+    <ul className="mt-7 space-y-3 flex-1">
+      {tier.features.map((f, j) => (
+        <li key={j} className="flex items-start gap-2.5 text-sm">
+          <Check
+            className={`w-4 h-4 mt-0.5 flex-shrink-0 ${
+              tier.featured ? "text-white" : "text-brand-600"
+            }`}
+          />
+          <span className={tier.featured ? "text-white/95" : "text-slate-700"}>
+            {f}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href={tier.ctaHref || "#demo"}
+      data-testid={`pricing-cta-${mode}-${index}`}
+      className={`mt-8 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-medium transition ${
+        tier.featured
+          ? "bg-white text-brand-700 hover:bg-brand-50"
+          : "bg-brand-500 text-white hover:bg-brand-600"
+      }`}
+    >
+      {tier.cta}
+    </a>
+  </motion.div>
+);
 
 export default Pricing;
