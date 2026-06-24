@@ -1,0 +1,134 @@
+{
+  "project_name": "Actudent Landing Page",
+  "theme": "light",
+  "archetype": "Archetype 4: Swiss & High-Contrast (Adapted for Modern SaaS)",
+  "emotional_tone": "Trustworthy, Proactive, Sophisticated, Clear",
+  "design_system": {
+    "colors": {
+      "background": {
+        "primary": "bg-white",
+        "secondary": "bg-slate-50",
+        "tertiary": "bg-slate-100"
+      },
+      "text": {
+        "primary": "text-slate-900",
+        "secondary": "text-slate-500",
+        "accent": "text-blue-600"
+      },
+      "brand": {
+        "primary": "bg-blue-600 hover:bg-blue-700",
+        "secondary": "bg-slate-900 hover:bg-slate-800",
+        "signal_flow": "text-blue-500 bg-blue-500",
+        "alert_broken_link": "text-amber-500 bg-amber-500",
+        "success_node": "text-emerald-500 bg-emerald-500"
+      },
+      "border": {
+        "default": "border-slate-200",
+        "subtle": "border-slate-100",
+        "active": "border-blue-200"
+      },
+      "surfaces": {
+        "glass": "backdrop-blur-xl bg-white/70 border-b border-slate-200/50",
+        "card": "bg-white border border-slate-200 shadow-sm rounded-2xl"
+      }
+    },
+    "typography": {
+      "fonts": {
+        "heading": "Outfit, sans-serif",
+        "body": "DM Sans, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scales": {
+        "h1": "text-5xl sm:text-6xl+ tracking-tighter font-medium leading-none",
+        "h2": "text-3xl sm:text-4xl tracking-tight font-medium",
+        "h3": "text-xl sm:text-2xl tracking-tight font-medium",
+        "body": "text-base leading-relaxed",
+        "label": "text-xs uppercase tracking-[0.2em] font-medium text-slate-500"
+      }
+    },
+    "spacing": {
+      "section_padding": "py-24 sm:py-32",
+      "container": "max-w-7xl mx-auto px-6 lg:px-8",
+      "gap_hero": "gap-8",
+      "gap_grid": "gap-6 lg:gap-8"
+    },
+    "layout": {
+      "bento_grid": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 lg:gap-8",
+      "hero_layout": "flex flex-col items-center justify-center min-h-[85vh] text-center"
+    },
+    "motion": {
+      "hover": "transition-all duration-300 ease-out",
+      "scroll_stagger": "framer-motion staggered children with 0.1s delay",
+      "data_flow": "SVG path drawing using framer-motion pathLength, with looping circular nodes traversing the paths to simulate 'signals' flowing."
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/17483874/pexels-photo-17483874.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "background_abstract",
+        "description": "Abstract visual of nodes and data flow, use as a low-opacity background for the 'SMDB Methodology' or Hero section."
+      },
+      {
+        "url": "https://images.pexels.com/photos/7723393/pexels-photo-7723393.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "methodology_visual",
+        "description": "Geometric molecular structure model representing the SMDB Student-centric ecosystem."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1549791084-5f78368b208b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBidWlsZGluZyUyMG1pbmltYWxpc3QlMjB3aGl0ZXxlbnwwfHx8fDE3ODIyNzgxNjZ8MA&ixlib=rb-4.1.0&q=85",
+        "category": "architectural_foundation",
+        "description": "Modern minimalist white architecture representing structure and transparency, use in the Benefits section."
+      }
+    ]
+  },
+  "sections_and_components": [
+    {
+      "name": "Header",
+      "type": "navigation",
+      "instructions": "Sticky at the top using 'glass' surface style. Contains Actudent Logo (text-lg font-bold tracking-tight), Language Toggle (ID / EN) using standard buttons, and a primary CTA 'Get Started' (bg-slate-900 text-white rounded-full px-5 py-2). Add data-testid attributes to all interactive elements."
+    },
+    {
+      "name": "Hero",
+      "type": "section",
+      "instructions": "Center-aligned content. Label: 'SMDB Methodology'. H1: 'The Living Ecosystem of Student Data' (EN) / 'Ekosistem Hidup Data Siswa' (ID). Subheading max 2 lines explaining the real-time bridge between school and parents. Include Primary and Secondary CTA. Use abstract background image with extreme white overlay (bg-white/90) or just pure white background."
+    },
+    {
+      "name": "How It Works (Animated Data Flow)",
+      "type": "interactive_diagram",
+      "instructions": "A visual centerpiece using framer-motion and SVG. Center node: 'Student' (large, blue). Orbiting nodes: 'Grades', 'Library', 'Attendance'. Animate SVG lines connecting them, showing pulses of data (small glowing dots) flowing from orbiting nodes to the center, then a thick output line flowing to a 'Parent App' node. Label 'Stakeholders' and 'Signals'."
+    },
+    {
+      "name": "SMDB Methodology & Scroll Journey",
+      "type": "section",
+      "instructions": "Step-by-step scroll animation. As user scrolls down, text blocks on the left change, and an illustration on the right updates. Highlight: 1. Data isn't stored, it flows. 2. Student as Central CI. 3. Real-time mapping. Use Framer Motion 'useScroll'."
+    },
+    {
+      "name": "Features Grid",
+      "type": "bento_grid",
+      "instructions": "Use 'Tetris Grid' pattern. Feature 1 (Span 8): Real-time Transparency. Feature 2 (Span 4): Proactive Alerts. Highlight 'Broken Links' concept with an amber alert UI mockup. Use crisp 1px borders, white backgrounds, and subtle hover lifts."
+    },
+    {
+      "name": "CTA Section",
+      "type": "section",
+      "instructions": "High contrast minimal CTA. White background, massive heading 'Ready to connect?' CTA Button. Generous padding (py-32)."
+    },
+    {
+      "name": "Footer",
+      "type": "footer",
+      "instructions": "Massive 'ACTUDENT' brand text (text-[10vw] font-bold text-slate-100). Essential links, legal, and social."
+    }
+  ],
+  "accessibility_and_testing": {
+    "contrast": "Ensure all text meets minimum 4.5:1 ratio on light backgrounds. Use Slate-600 or darker for small text.",
+    "motion": "Use framer-motion's 'useReducedMotion' hook to disable the continuous node animation for users preferring reduced motion.",
+    "testing": "All buttons, toggles, and navigation links MUST include 'data-testid' attributes (e.g., 'data-testid=\"lang-toggle-button\"')."
+  },
+  "instructions_to_main_agent": [
+    "Use standard HTML+Tailwind for layout structures. Do not use Shadcn card components if they restrict custom asymmetrical layouts.",
+    "For the animated data flow, use framer-motion to draw SVG paths and animate circles along those paths to represent data signals.",
+    "Implement the bilingual feature using a simple React state or context (LanguageContext) that toggles between 'en' and 'id' text dictionaries.",
+    "Strictly follow the typographic scale. The H1 should not exceed text-6xl. Use tracking-tighter for headings.",
+    "Images provided in the guidelines must be used. Apply a 'bg-white/80' overlay over architectural images to keep the text readable.",
+    "Include 'lucide-react' for iconography (e.g., arrows, alerts, link/unlink icons)."
+  ]
+}
