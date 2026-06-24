@@ -67,6 +67,20 @@ const Header = () => {
           >
             {t.nav.benefits}
           </a>
+          <a
+            href="#pricing"
+            data-testid="nav-pricing"
+            className="hover:text-slate-900 transition"
+          >
+            {t.nav.pricing}
+          </a>
+          <a
+            href="#faq"
+            data-testid="nav-faq"
+            className="hover:text-slate-900 transition"
+          >
+            {t.nav.faq}
+          </a>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -108,7 +122,7 @@ const Header = () => {
           </button>
 
           <a
-            href="#cta"
+            href="#demo"
             data-testid="header-cta-button"
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition"
           >

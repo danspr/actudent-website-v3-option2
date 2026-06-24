@@ -35,10 +35,11 @@ const Footer = () => {
             <FooterLink href="#flow">{l.flow}</FooterLink>
             <FooterLink href="#smdb">{l.methodology}</FooterLink>
             <FooterLink href="#features">{l.features}</FooterLink>
+            <FooterLink href="#pricing">{l.pricing}</FooterLink>
           </FooterCol>
           <FooterCol title={t.footer.company}>
+            <FooterLink href="#demo">{l.contact}</FooterLink>
             <FooterLink href="#">{l.about}</FooterLink>
-            <FooterLink href="#">{l.contact}</FooterLink>
             <FooterLink href="#">{l.careers}</FooterLink>
           </FooterCol>
           <FooterCol title={t.footer.legal}>

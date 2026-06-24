@@ -36,7 +36,7 @@ const CTA = () => {
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="#top"
+            href="#demo"
             data-testid="cta-primary-button"
             className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition"
           >
