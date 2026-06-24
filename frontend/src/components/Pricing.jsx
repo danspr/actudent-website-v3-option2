@@ -91,6 +91,7 @@ const Pricing = () => {
   );
 };
 
+
 const PricingCard = ({ tier, index, mode }) => (
   <motion.div
     data-testid={`pricing-tier-${mode}-${index}`}
